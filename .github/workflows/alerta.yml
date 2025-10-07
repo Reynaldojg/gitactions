@@ -1,0 +1,34 @@
+name: Alerta DevOps ITLA (C#)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Paso 1: Descargar el código
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      # Paso 2: Instalar .NET SDK
+      - name: Instalar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'  # o 7.0.x si prefieres
+
+      # Paso 3: Crear y ejecutar el programa
+      - name: Compilar y ejecutar Hola Mundo
+        run: |
+          dotnet new console -n HolaMundoApp --force
+          cd HolaMundoApp
+          echo 'Console.WriteLine("Hola mundo desde GitHub Actions 🚀");' > Program.cs
+          dotnet run
+
+      # Paso 4: Enviar notificación a ntfy.sh
+      - name: Enviar notificación
+        run: |
+          curl -d "✅ Se ha hecho un push en la rama main del repositorio ${{ github.repository }}" https://ntfy.sh/devops-itla
